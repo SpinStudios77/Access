@@ -6,6 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import me.weishu.kernelsu.ksuApp
+import me.weishu.kernelsu.BuildConfig
 import me.weishu.kernelsu.ui.util.module.LatestVersionInfo
 import okhttp3.Request
 
@@ -42,9 +43,19 @@ fun download(
     }
 }
 
+/**
+ * Looks for a newer version of this app.
+ *
+ * The address comes from the build ([BuildConfig.UPDATE_URL]). The one of the
+ * original project is not used: that project is gone, and whoever takes its
+ * name could offer any file here.
+ *
+ * @return the newest version, or an empty [LatestVersionInfo] if there is none,
+ * without network, or if the build has no address
+ */
 fun checkNewVersion(): LatestVersionInfo {
-    if (!isNetworkAvailable(ksuApp)) return LatestVersionInfo()
-    val url = "https://api.github.com/repos/backslashxx/KernelSU/releases/latest"
+    val url = BuildConfig.UPDATE_URL
+    if (url.isEmpty() || !isNetworkAvailable(ksuApp)) return LatestVersionInfo()
     // default null value if failed
     val defaultValue = LatestVersionInfo()
     runCatching {

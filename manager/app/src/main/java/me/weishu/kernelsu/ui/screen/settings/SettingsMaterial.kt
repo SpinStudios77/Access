@@ -48,6 +48,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import me.weishu.kernelsu.BuildConfig
 import me.weishu.kernelsu.R
 import me.weishu.kernelsu.ui.UiMode
 import me.weishu.kernelsu.ui.component.KsuIsValid
@@ -96,8 +97,8 @@ fun SettingPagerMaterial(
             KsuIsValid {
                 SegmentedColumn(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    content = listOf(
-                        {
+                    content = buildList {
+                        if (BuildConfig.UPDATE_URL.isNotEmpty()) add {
                             SegmentedSwitchItem(
                                 icon = Icons.Filled.Update,
                                 title = stringResource(id = R.string.settings_check_update),
@@ -105,8 +106,8 @@ fun SettingPagerMaterial(
                                 checked = uiState.checkUpdate,
                                 onCheckedChange = actions.onSetCheckUpdate
                             )
-                        },
-                        {
+                        }
+                        add {
                             SegmentedSwitchItem(
                                 icon = Icons.Rounded.UploadFile,
                                 title = stringResource(id = R.string.settings_module_check_update),
@@ -115,7 +116,7 @@ fun SettingPagerMaterial(
                                 onCheckedChange = actions.onSetCheckModuleUpdate
                             )
                         }
-                    )
+                    }
                 )
             }
 

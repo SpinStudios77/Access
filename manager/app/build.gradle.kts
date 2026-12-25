@@ -115,12 +115,16 @@ android {
     ndkVersion = androidCompileNdkVersion
 
     defaultConfig {
+        // the kernel recognises the app by its signature, so the name is free
+        applicationId = "io.github.spinstudios77.access"
         minSdk = androidMinSdkVersion
         targetSdk = androidTargetSdkVersion
         versionCode = managerVersionCode
         versionName = managerVersionName
 
         buildConfigField("boolean", "IS_PR_BUILD", isPrBuild.toString())
+        // address of the GitHub API that lists our releases; empty: no update check
+        buildConfigField("String", "UPDATE_URL", "\"\"")
 
         externalNativeBuild {
             cmake {
@@ -131,7 +135,7 @@ android {
         }
 
         ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            abiFilters += "armeabi-v7a"
         }
     }
 
@@ -154,7 +158,7 @@ androidComponents {
 
 base {
     archivesName.set(
-        "KernelSU_${managerVersionName}_${managerVersionCode}"
+        "Access_${managerVersionName}_${managerVersionCode}"
     )
 }
 
