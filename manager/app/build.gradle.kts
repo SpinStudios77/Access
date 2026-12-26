@@ -34,7 +34,7 @@ val baseCFlags = listOf(
 val baseCppFlags = baseCFlags + "-fno-rtti"
 
 android {
-    namespace = "me.weishu.kernelsu"
+    namespace = "org.hlte.access"
     val isPrBuild = project.findProperty("IS_PR_BUILD")?.toString()?.toBoolean() ?: false
 
     buildTypes {
@@ -116,7 +116,7 @@ android {
 
     defaultConfig {
         // the kernel recognises the app by its signature, so the name is free
-        applicationId = "io.github.spinstudios77.access"
+        applicationId = "org.hlte.access"
         minSdk = androidMinSdkVersion
         targetSdk = androidTargetSdkVersion
         versionCode = managerVersionCode
